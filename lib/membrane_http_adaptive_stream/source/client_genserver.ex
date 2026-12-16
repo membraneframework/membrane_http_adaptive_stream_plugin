@@ -15,8 +15,8 @@ defmodule Membrane.HTTPAdaptiveStream.Source.ClientGenServer do
           log_metadata: Logger.metadata()
         }) ::
           GenServer.on_start()
-  def start_link(arg) do
-    GenServer.start_link(__MODULE__, arg)
+  def start_link(config) do
+    GenServer.start_link(__MODULE__, config)
   end
 
   @spec request_chunk_or_eos(pid()) :: :ok
