@@ -15,22 +15,8 @@ defmodule Membrane.HTTPAdaptiveStream.Source.ClientGenServer do
           log_metadata: Logger.metadata()
         }) ::
           GenServer.on_start()
-  def start_link(%{
-        url: url,
-        variant_selection_policy: variant_selection_policy,
-        source: source,
-        how_much_to_skip: how_much_to_skip,
-        live_edge_mode?: live_edge_mode?,
-        log_metadata: log_metadata
-      }) do
-    GenServer.start_link(__MODULE__,
-      url: url,
-      variant_selection_policy: variant_selection_policy,
-      source: source,
-      how_much_to_skip: how_much_to_skip,
-      live_edge_mode?: live_edge_mode?,
-      log_metadata: log_metadata
-    )
+  def start_link(arg) do
+    GenServer.start_link(__MODULE__, arg)
   end
 
   @spec request_chunk_or_eos(pid()) :: :ok
@@ -57,14 +43,14 @@ defmodule Membrane.HTTPAdaptiveStream.Source.ClientGenServer do
   end
 
   @impl true
-  def init(
+  def init(%{
         url: url,
         variant_selection_policy: variant_selection_policy,
         source: source,
         how_much_to_skip: how_much_to_skip,
         live_edge_mode?: live_edge_mode?,
         log_metadata: log_metadata
-      ) do
+      }) do
     Logger.metadata(log_metadata)
 
     state = %{
