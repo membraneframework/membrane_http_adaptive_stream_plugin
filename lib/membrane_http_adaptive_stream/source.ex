@@ -195,7 +195,8 @@ defmodule Membrane.HTTPAdaptiveStream.Source do
       variant_selection_policy: state.variant_selection_policy,
       source: self(),
       how_much_to_skip: state.how_much_to_skip,
-      live_edge_mode?: state.live_edge_mode?
+      live_edge_mode?: state.live_edge_mode?,
+      log_metadata: Logger.metadata()
     }
 
     Membrane.UtilitySupervisor.start_link_child(

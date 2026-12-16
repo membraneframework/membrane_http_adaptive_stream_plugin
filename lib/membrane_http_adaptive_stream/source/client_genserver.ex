@@ -11,7 +11,8 @@ defmodule Membrane.HTTPAdaptiveStream.Source.ClientGenServer do
           variant_selection_policy: Membrane.HTTPAdaptiveStream.Source.variant_selection_policy(),
           source: pid(),
           how_much_to_skip: Membrane.Time.t(),
-          live_edge_mode?: boolean()
+          live_edge_mode?: boolean(),
+          log_metadata: Logger.metadata()
         }) ::
           GenServer.on_start()
   def start_link(%{
@@ -19,14 +20,16 @@ defmodule Membrane.HTTPAdaptiveStream.Source.ClientGenServer do
         variant_selection_policy: variant_selection_policy,
         source: source,
         how_much_to_skip: how_much_to_skip,
-        live_edge_mode?: live_edge_mode?
+        live_edge_mode?: live_edge_mode?,
+        log_metadata: log_metadata
       }) do
     GenServer.start_link(__MODULE__,
       url: url,
       variant_selection_policy: variant_selection_policy,
       source: source,
       how_much_to_skip: how_much_to_skip,
-      live_edge_mode?: live_edge_mode?
+      live_edge_mode?: live_edge_mode?,
+      log_metadata: log_metadata
     )
   end
 
@@ -59,8 +62,11 @@ defmodule Membrane.HTTPAdaptiveStream.Source.ClientGenServer do
         variant_selection_policy: variant_selection_policy,
         source: source,
         how_much_to_skip: how_much_to_skip,
-        live_edge_mode?: live_edge_mode?
+        live_edge_mode?: live_edge_mode?,
+        log_metadata: log_metadata
       ) do
+    Logger.metadata(log_metadata)
+
     state = %{
       url: url,
       variant_selection_policy: variant_selection_policy,
